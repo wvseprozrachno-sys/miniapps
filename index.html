@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Constant Delight</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+  <div class="tb-left" id="btn-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    <span id="back-label">Закрыть</span>
+  </div>
+  <div class="logo-c" onclick="showPage('home')">
+    <span class="logo-cd">cd</span>
+    <span class="logo-sub">constant delight</span>
+  </div>
+  <div class="tb-right">
+    <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="icon-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+  </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+
+<div class="page active" id="page-home">
+  <div class="search-bar">
+    <div class="search-wrap" id="search-trigger">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Поиск" readonly>
+    </div>
+    <button class="menu-btn" id="open-menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="hero">
+    <div>
+      <h2>Профессиональная экосистема для мастеров-парикмахеров</h2>
+      <div class="hero-tags"><span class="hero-tag">Продукция</span><span class="hero-tag">Обучение</span><span class="hero-tag">Экспертная поддержка</span></div>
+    </div>
+    <div class="hero-img"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+  </div>
+  <div class="section">
+    <div class="sec-hdr"><h2 class="sec-title">Новинки</h2><button class="btn-dark" onclick="openCategory('Уход')">Смотреть все</button></div>
+    <div class="prod-scroll" id="home-novelties"></div>
+  </div>
+  <div class="section" style="margin-top:28px">
+    <div class="sec-hdr"><h2 class="sec-title">Каталог</h2><button class="btn-dark" onclick="showPage('catalog')">Смотреть все товары</button></div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="openCategory('Новинки')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><span class="cat-nm">Новинки</span></div>
+      <div class="cat-card" onclick="openCategory('Бестселлеры')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><span class="cat-nm">Бестселлеры</span></div>
+      <div class="cat-card" onclick="openCategory('Окрашивание')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a5 5 0 0 1 5 5c0 3-5 9-5 9S7 10 7 7a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="2"/></svg></div><span class="cat-nm">Окрашивание</span></div>
+      <div class="cat-card" onclick="openCategory('Уход')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><span class="cat-nm">Уход</span></div>
+      <div class="cat-card" onclick="openCategory('Стайлинг')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><span class="cat-nm">Стайлинг</span></div>
+      <div class="cat-card" onclick="openCategory('Химическая завивка')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><span class="cat-nm">Хим. завивка</span></div>
+      <div class="cat-card" onclick="openCategory('Серии продуктов')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><span class="cat-nm">Серии продуктов</span></div>
+      <div class="cat-card" onclick="openCategory('Мужская косметика')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="cat-nm">Мужская косметика</span></div>
+      <div class="cat-card" onclick="openCategory('Детская косметика')"><div class="cat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="cat-nm">Детская косметика</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CATALOG LIST ═══ -->
+
+<div class="page" id="page-catalog" style="padding-bottom:80px">
+  <div class="page-hdr"><span class="page-title">Каталог</span><button class="icon-btn" onclick="showPage('search')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button></div>
+  <div class="cat-list">
+    <div class="cat-list-item" onclick="openCategory('Новинки')">Новинки<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Бестселлеры')">Бестселлеры<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Окрашивание')">Окрашивание<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Уход')">Уход<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Стайлинг')">Стайлинг<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Серии продуктов')">Серии продуктов<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Мужская косметика')">Мужская косметика<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="cat-list-item" onclick="openCategory('Детская косметика')">Детская косметика<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+  </div>
+</div>
+
+<!-- ═══ CATEGORY PRODUCTS ═══ -->
+
+<div class="page" id="page-catprod">
+  <div class="catprod-hdr">
+    <span class="catprod-title" id="catprod-title">Уход</span>
+    <div class="catprod-icons">
+      <button onclick="showPage('search')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <button onclick="openSort()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="11" y2="6"/><line x1="4" y1="12" x2="13" y2="12"/><line x1="4" y1="18" x2="11" y2="18"/><polyline points="15 3 18 6 21 3"/><line x1="18" y1="6" x2="18" y2="21"/></svg></button>
+      <button onclick="showPage('filters')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+    </div>
+  </div>
+  <div class="subtags" id="subtags-row"></div>
+  <div class="prods-grid" id="catprod-grid"></div>
+</div>
+
+<!-- ═══ FILTERS ═══ -->
+
+<div class="page" id="page-filters" style="padding-bottom:100px">
+  <div style="padding:20px 16px 16px"><div class="page-title">Фильтры</div></div>
+  <div class="filter-group"><div class="filter-group-header" onclick="toggleFilter(this)">Категория продуктов<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="filter-group-body"><label class="filter-check"><input type="checkbox"> Шампуни</label><label class="filter-check"><input type="checkbox"> Кондиционеры</label><label class="filter-check"><input type="checkbox"> Маски</label><label class="filter-check"><input type="checkbox"> Масла</label></div></div>
+  <div class="filter-group"><div class="filter-group-header" onclick="toggleFilter(this)">Тип волос<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="filter-group-body"><label class="filter-check"><input type="checkbox"> Нормальные</label><label class="filter-check"><input type="checkbox"> Сухие</label><label class="filter-check"><input type="checkbox"> Жирные</label><label class="filter-check"><input type="checkbox"> Окрашенные</label></div></div>
+  <div class="filter-group"><div class="filter-group-header" onclick="toggleFilter(this)">Назначение<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="filter-group-body"><label class="filter-check"><input type="checkbox"> Увлажнение</label><label class="filter-check"><input type="checkbox"> Восстановление</label><label class="filter-check"><input type="checkbox"> Питание</label></div></div>
+  <div class="filter-group"><div class="filter-group-header" onclick="toggleFilter(this)">Серия продуктов (бренд)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="filter-group-body"><label class="filter-check"><input type="checkbox"> Эксперт-уход</label><label class="filter-check"><input type="checkbox"> Premium</label><label class="filter-check"><input type="checkbox"> Natural</label></div></div>
+  <div class="filter-group"><div class="filter-group-header" onclick="toggleFilter(this)" style="background:var(--gl)">Цена<svg width="16" height="16" style="transform:rotate(180deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="filter-group-body open"><div class="price-inputs"><input type="number" placeholder="От 890" value="890"><span class="price-dash">—</span><input type="number" placeholder="До 10 000" value="10000"></div></div></div>
+  <div class="filters-footer"><button class="btn-outline" onclick="goBack()">Сбросить</button><button class="btn-filled" onclick="goBack()">Применить</button></div>
+</div>
+
+<!-- ═══ PRODUCT DETAIL ═══ -->
+
+<div class="page" id="page-product">
+  <div class="proddet-page">
+    <div class="slider-wrap">
+      <span class="slider-badge" id="det-badge">Новинка</span>
+      <button class="slider-fav" id="det-fav-btn" onclick="toggleDetFav()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <div class="slider-main"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <button class="slider-prev" onclick="setDot(Math.max(0,currentDot-1))"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="slider-next" onclick="setDot(Math.min(4,currentDot+1))"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <div class="slider-dots"><div class="dot active" onclick="setDot(0)"></div><div class="dot" onclick="setDot(1)"></div><div class="dot" onclick="setDot(2)"></div><div class="dot" onclick="setDot(3)"></div><div class="dot" onclick="setDot(4)"></div></div>
+    </div>
+    <div class="proddet-info">
+      <div class="proddet-meta"><span id="det-brand">Эксперт-уход</span><span class="stk" id="det-stock">В наличии</span></div>
+      <div class="proddet-name" id="det-name">Название товара</div>
+      <div class="proddet-art">Артикул: 42902-503</div>
+      <div class="proddet-price"><span class="det-price-new" id="det-price-new">3 000 ₽</span><span class="det-price-old" id="det-price-old"></span></div>
+      <div class="proddet-vol"><span id="det-vol">200</span> объём / мл</div>
+      <div class="qty-row">
+        <div class="qty-ctrl"><button onclick="changeQty(-1)">−</button><span id="qty-val">1</span><button onclick="changeQty(1)">+</button></div>
+        <button class="add-fav-btn" id="add-fav2" onclick="toggleDetFav()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'desc')">Описание</div>
+        <div class="tab" onclick="switchTab(this,'comp')">Состав</div>
+        <div class="tab" onclick="switchTab(this,'use')">Применение</div>
+      </div>
+      <div class="tab-content active" id="tab-desc">Профессиональный шампунь для глубокого очищения и питания волос. Формула обогащена комплексом аминокислот и растительных экстрактов. Восстанавливает структуру повреждённых волос, придаёт блеск и шелковистость. Подходит для ежедневного использования. Не содержит сульфатов и парабенов.</div>
+      <div class="tab-content" id="tab-comp">Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Panthenol, Hydrolyzed Keratin, Argania Spinosa Kernel Oil, Citric Acid, Parfum, Sodium Chloride.</div>
+      <div class="tab-content" id="tab-use">Нанесите на влажные волосы, вспеньте и равномерно распределите по длине. Оставьте на 1–2 минуты. Тщательно смойте тёплой водой. Рекомендуется использовать с маской из той же серии.</div>
+      <div style="margin-top:28px">
+        <div class="sec-hdr" style="padding:0;margin-bottom:14px"><h2 class="sec-title">Также рекомендуем</h2><button class="btn-dark" onclick="openCategory('Уход')">Смотреть все</button></div>
+        <div class="prod-scroll" id="also-rec-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SEARCH ═══ -->
+
+<div class="page" id="page-search" style="padding-bottom:80px">
+  <div class="search-top">
+    <button class="back-btn" onclick="goBack()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <input class="search-full-input" id="search-input" placeholder="Поиск" oninput="handleSearch(this.value)">
+  </div>
+  <div id="search-results">
+    <div class="empty-state"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p class="empty-sub">Введите название товара</p></div>
+  </div>
+</div>
+
+<!-- ═══ CART ═══ -->
+
+<div class="page" id="page-cart">
+  <div class="cart-page">
+    <div class="page-title" style="margin-bottom:8px">Корзина</div>
+    <div class="cart-subtitle">После оформления корзины с вами свяжется персональный менеджер для подтверждения заказа и уточнения условий.</div>
+    <div id="cart-items-list"></div>
+    <div id="cart-also" style="display:none">
+      <div class="sec-hdr" style="padding:0;margin-bottom:14px;margin-top:16px"><h2 class="sec-title">Также рекомендуем</h2><button class="btn-dark" onclick="openCategory('Уход')">Смотреть все</button></div>
+      <div class="prod-scroll" id="cart-also-list"></div>
+    </div>
+    <div id="cart-total-wrap" style="display:none">
+      <div class="cart-total-row"><span class="cart-total-label">Сумма заказа</span><span class="cart-total-price" id="cart-total-price">0 ₽</span></div>
+    </div>
+    <div id="cart-empty-state">
+      <div class="empty-state"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><div class="empty-title">Корзина пуста</div><div class="empty-sub">Добавляйте товары через сердечко ❤️</div><button class="btn-dark" style="margin-top:8px;padding:12px 24px;border-radius:12px;font-size:14px" onclick="showPage('catalog')">Перейти в каталог</button></div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <button class="btn-filled-full" onclick="showPage('checkout')">Заказать</button>
+  </div>
+</div>
+
+<!-- ═══ CHECKOUT ═══ -->
+
+<div class="page" id="page-checkout">
+  <div class="checkout-page">
+    <div class="page-title" style="margin-bottom:20px">Оформление заказа</div>
+    <div class="form-group"><label class="form-label">Имя</label><input class="form-input" placeholder="Ваше имя"></div>
+    <div class="form-group"><label class="form-label">Номер телефона</label><input class="form-input" placeholder="+7 999 999 99 99" type="tel"></div>
+    <div class="form-group">
+      <label class="form-label">Способ оплаты</label>
+      <div class="payment-row">
+        <div class="payment-opt active" onclick="selectPayment(this)"><input type="checkbox" checked> Онлайн оплата</div>
+        <div class="payment-opt" onclick="selectPayment(this)"><input type="checkbox"> При получении</div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Адрес</label><input class="form-input" placeholder="Ваш адрес, улица, квартира, подъезд"></div>
+    <div class="form-group">
+      <label class="form-label">Промокод</label>
+      <div class="promo-wrap">
+        <input placeholder="Например, FDL306D">
+        <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="checkout-footer">
+    <div class="checkout-total-row"><span class="checkout-total-label">Сумма заказа</span><span class="checkout-total-price" id="checkout-total">11 000 ₽</span></div>
+    <button class="btn-filled-full" onclick="placeOrder()">Заказать</button>
+  </div>
+</div>
+
+<!-- ═══ PROFILE ═══ -->
+
+<div class="page" id="page-profile">
+  <div class="profile-page">
+    <div class="page-title" style="margin-bottom:20px">Профиль</div>
+    <div class="prof-header">
+      <div class="prof-avatar">👩</div>
+      <div class="prof-name-wrap">
+        <div class="prof-name">Александра Иванова</div>
+        <span class="prof-badge">Физ лицо</span>
+      </div>
+    </div>
+    <div class="prof-grid">
+      <div class="prof-tile" onclick="showPage('orders')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span class="prof-tile-name">Мои заказы</span></div>
+      <div class="prof-tile" onclick="showPage('support')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span class="prof-tile-name">Поддержка</span></div>
+      <div class="prof-tile" onclick="showPage('favorites')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="prof-tile-name">Избранное</span></div>
+      <div class="prof-tile" onclick="showPage('my-data')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="prof-tile-name">Мои данные</span></div>
+    </div>
+    <div class="prof-menu-item" onclick="showPage('org-data')">Данные организации<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="prof-menu-item" onclick="showPage('about')">О компании<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="prof-menu-item" onclick="showPage('contacts')">Контакты<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="prof-menu-item" onclick="showPage('legal')">Правовые документы<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+  </div>
+</div>
+
+<!-- ═══ FAVORITES ═══ -->
+
+<div class="page" id="page-favorites" style="padding-bottom:80px">
+  <div class="fav-page">
+    <div class="fav-header">
+      <div class="page-title">Избранное</div>
+      <div class="fav-count" id="fav-count">Товаров в избранном: 0</div>
+    </div>
+    <div class="fav-grid" id="fav-grid">
+      <div class="empty-state" style="grid-column:1/-1"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><div class="empty-title">Пока пусто</div><div class="empty-sub">Нажмите ❤️ на карточке товара</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ORDERS ═══ -->
+
+<div class="page" id="page-orders" style="padding-bottom:80px">
+  <div class="orders-page">
+    <div class="page-title" style="margin-bottom:20px">Мои заказы</div>
+    <div id="orders-list">
+      <div class="order-card">
+        <div class="order-num">Заказ #13</div>
+        <div class="order-items">
+          <div class="order-item-row">товар товар товар</div>
+          <div class="order-item-row">товар товар товар товар</div>
+          <div class="order-item-row">товар товар</div>
+        </div>
+        <div class="order-date"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>18 декабря 2025, 14:30</div>
+      </div>
+      <div class="order-card">
+        <div class="order-num">Заказ #14</div>
+        <div class="order-items">
+          <div class="order-item-row">товар товар товар</div>
+          <div class="order-item-row">товар товар товар товар</div>
+          <div class="order-item-row">товар товар</div>
+        </div>
+        <div class="order-date"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>17 декабря 2025, 14:30</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROMOS ═══ -->
+
+<div class="page" id="page-promos" style="padding-bottom:80px">
+  <div class="promos-page">
+    <div class="promos-hdr">
+      <span class="page-title">Акции</span>
+      <button class="icon-btn" onclick="showPage('search')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    </div>
+    <div class="promos-subtags" id="promos-subtags">
+      <button class="subtag active" onclick="selectPromoTab(this,'Актуальные акции')">Актуальные акции</button>
+      <button class="subtag" onclick="selectPromoTab(this,'Спецпредложения')">Спецпредложения</button>
+      <button class="subtag" onclick="selectPromoTab(this,'Анонсы мероприятий')">Анонсы мероприятий</button>
+    </div>
+    <div class="promo-list" id="promo-list"></div>
+  </div>
+</div>
+
+<!-- ═══ PROMO DETAIL ═══ -->
+
+<div class="page" id="page-promo-detail">
+  <div class="promo-det-page">
+    <div class="promo-det-img">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </div>
+    <div class="promo-det-title" id="promo-det-title"></div>
+    <div class="promo-det-desc" id="promo-det-desc"></div>
+  </div>
+  <div class="promo-det-footer">
+    <button class="btn-filled-full" onclick="showPage('catalog')">В каталог</button>
+  </div>
+</div>
+
+<!-- ═══ MY DATA ═══ -->
+
+<div class="page" id="page-my-data">
+  <div style="padding:20px 16px 16px"><div class="page-title">Мои данные</div></div>
+  <div class="info-form">
+    <div class="info-field">
+      <span class="info-field-label">ФИО*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">Иванова Мария Сергеевна</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Электронная почта*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">maria.ivanova@mail.com</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Контактный телефон*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">+7 999 999 99 99</span>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">diploma_ivanova.pdf</span>
+      <div class="file-upload-zone">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="file-upload-name">diploma_ivanova.pdf</span>
+      </div>
+      <div class="file-hint">Поддерживаем форматы: JPG, PNG, PDF</div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Город / населённый пункт*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">Москва</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Улица и дом*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">ул. Пушкина, д. 10</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="form-footer-fixed">
+    <button class="btn-outline" onclick="goBack()">Отмена</button>
+    <button class="btn-filled" onclick="showToast('✅ Изменения сохранены');goBack()">Сохранить изменения</button>
+  </div>
+</div>
+
+<!-- ═══ ORG DATA ═══ -->
+
+<div class="page" id="page-org-data">
+  <div style="padding:20px 16px 16px"><div class="page-title">Данные организации</div></div>
+  <div class="info-form">
+    <div class="info-field">
+      <span class="info-field-label">Наименование юридического лица</span>
+      <div class="info-field-row">
+        <span class="info-field-val">ООО «Красота Плюс»</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Электронная почта*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">info@krasota-plus.ru</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Контактный телефон*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">+7 999 888 77 66</span>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">Юридический адрес*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">г. Москва, ул. Ленина, д. 15, оф. 101</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">ИНН*</span>
+      <div class="info-field-row">
+        <span class="info-field-val">7712345678</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="info-field">
+      <span class="info-field-label">ОГРНИП</span>
+      <div class="info-field-row">
+        <span class="info-field-val">318774600000123</span>
+        <button class="info-field-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="form-footer-fixed">
+    <button class="btn-outline" onclick="goBack()">Отмена</button>
+    <button class="btn-filled" onclick="showToast('✅ Изменения сохранены');goBack()">Сохранить изменения</button>
+  </div>
+</div>
+
+<!-- ═══ SUPPORT ═══ -->
+
+<div class="page" id="page-support">
+  <div style="padding:20px 16px 16px"><div class="page-title">Чат с поддержкой</div></div>
+  <div class="support-page">
+    <div class="form-group">
+      <label class="form-label">Имя</label>
+      <input class="form-input" placeholder="Ваше имя">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Номер телефона</label>
+      <input class="form-input" placeholder="+7 999 999 99 99" type="tel">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ваш вопрос</label>
+      <textarea class="form-textarea" placeholder="Необязательно"></textarea>
+    </div>
+  </div>
+  <div class="form-footer-fixed">
+    <button class="btn-outline" onclick="goBack()">Отмена</button>
+    <button class="btn-filled" onclick="submitSupport()">Отправить заявку</button>
+  </div>
+</div>
+
+<!-- ═══ LEGAL ═══ -->
+
+<div class="page" id="page-legal">
+  <div class="legal-page">
+    <div class="page-title" style="margin-bottom:20px">Правовые документы</div>
+    <div class="legal-list">
+      <div class="legal-item" onclick="showToast('Открывается документ...')">
+        <div>
+          <div class="legal-item-title">Пользовательское соглашение</div>
+          <div class="legal-item-sub">Условия использования приложения</div>
+        </div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="legal-item" onclick="showToast('Открывается документ...')">
+        <div>
+          <div class="legal-item-title">Политика конфиденциальности</div>
+          <div class="legal-item-sub">Обработка персональных данных</div>
+        </div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="legal-item" onclick="showToast('Открывается документ...')">
+        <div>
+          <div class="legal-item-title">Политика использования cookies</div>
+          <div class="legal-item-sub">Информация о файлах cookie</div>
+        </div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+    <div class="support-cta">
+      <div class="support-cta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="support-cta-title">Нужна консультация или помощь с заказом?</div>
+      <div class="support-cta-sub">Напишите нам</div>
+      <button class="support-cta-btn" onclick="showPage('support')">Чат с поддержкой →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACTS ═══ -->
+
+<div class="page" id="page-contacts">
+  <div class="contacts-page">
+    <div style="padding:20px 16px 4px"><div class="page-title">Контакты</div></div>
+    <div class="contacts-img">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </div>
+    <div class="contacts-brand">Constant Delight</div>
+    <div class="contacts-desc">Единственный бренд в российской индустрии красоты, который с 2018 года организовывает для парикмахеров и стилистов со всей страны масштабную вечеринку в честь профессионального праздника.</div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div>
+        <div class="contact-label">Адрес</div>
+        <div class="contact-value">Москва, Валовая ул, дом № 6, помещ. 3Н.</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12 19.79 19.79 0 0 1 1.89 3.4 2 2 0 0 1 3.88 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <div>
+        <div class="contact-label">Телефон</div>
+        <a class="contact-link" href="tel:+74951324110">+7 (495) 132-41-10</a>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div>
+        <div class="contact-label">Email</div>
+        <a class="contact-link" href="mailto:info@constanta-cd.ru">info@constanta-cd.ru</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+
+<div class="page" id="page-about">
+  <div class="contacts-page">
+    <div style="padding:20px 16px 4px"><div class="page-title">О компании</div></div>
+    <div class="contacts-img">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </div>
+    <div class="contacts-brand">Constant Delight</div>
+    <div class="contacts-desc">Constant Delight — профессиональный бренд для парикмахеров, основанный в России. Мы создаём косметику, которая помогает мастерам раскрыть свой потенциал и дарить клиентам безупречный результат.</div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+      <div>
+        <div class="contact-label">Год основания</div>
+        <div class="contact-value">2010</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div>
+        <div class="contact-label">Сайт</div>
+        <a class="contact-link" href="https://constanta-cd.ru" target="_blank">constanta-cd.ru</a>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div>
+        <div class="contact-label">Дистрибьюторы</div>
+        <div class="contact-value">Более 500 партнёров по всей России</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div>
+        <div class="contact-label">Миссия</div>
+        <div class="contact-value">Делать каждого мастера экспертом в своём деле</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bnav">
+  <button class="bn-item active" id="bn-home" onclick="showPage('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</button>
+  <button class="bn-item" id="bn-catalog" onclick="showPage('catalog')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Каталог</button>
+  <button class="bn-item" id="bn-cart" onclick="showPage('cart')"><div style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="bn-badge" id="cart-badge">0</span></div>Корзина</button>
+  <button class="bn-item" id="bn-promos" onclick="showPage('promos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Акции</button>
+  <button class="bn-item" id="bn-profile" onclick="showPage('profile')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Профиль</button>
+</nav>
+
+<!-- FLOAT CART -->
+
+<button class="float-cart hidden" id="float-cart-btn" onclick="showPage('cart')">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  <div class="fc-badge" id="float-badge">0</div>
+</button>
+
+<!-- SORT OVERLAY -->
+
+<div class="overlay" id="sort-overlay" onclick="if(event.target===this)closeSort()">
+  <div class="sheet">
+    <button class="sheet-close" onclick="closeSort()">✕</button>
+    <div class="sheet-title">Сортировка</div>
+    <div class="sort-opt" onclick="selectSort(this)"><div class="radio-c on"></div>По возрастанию цены</div>
+    <div class="sort-opt" onclick="selectSort(this)"><div class="radio-c"></div>По убыванию цены</div>
+    <div class="sort-opt" onclick="selectSort(this)"><div class="radio-c"></div>По наличию товара</div>
+  </div>
+</div>
+
+<!-- MENU OVERLAY -->
+
+<div class="overlay" id="menu-overlay" onclick="if(event.target===this)closeMenu()">
+  <div class="sheet">
+    <button class="sheet-close" onclick="closeMenu()">✕</button>
+    <div class="menu-logo-row"><div class="logo-c" style="width:50px;height:50px"><span class="logo-cd" style="font-size:18px">cd</span><span class="logo-sub">constant delight</span></div></div>
+    <div class="menu-item">О бренде<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="menu-item">Обучение<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="menu-item">Мы в соцсетях<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="menu-item">Поддержка<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
